@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>YOU, a one-of-a-kind magazine</title>
-<meta name="claude:search" content="A romantic digital magazine for a partner. It starts folded, opens with a tap, and its pages turn like real paper. Inside are a cover, a letter, photos and a list of things to adore.">
+<title>For Bie.</title>
+<meta name="claude:search" content="A romantic digital magazine that works as a love confession. It starts folded, opens with a tap, and its pages turn like real paper. Inside are a cover, a letter, photos and a list of things to adore.">
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,900;1,6..96,500&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Playfair+Display:ital,wght@0,600;0,800;1,500&family=Jost:wght@400;500&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#5b1020;--paper:#fbf6f4;--ink:#24151a;--red:#c2183c;--pink:#f3c6cc;--on:#fbeaec;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -134,6 +134,12 @@ body{background:radial-gradient(circle at 50% 38%,#3d302a,var(--bg) 78%)}
 .in::after{display:none}.ph img{filter:none}
 .stf__item{will-change:transform;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .page{contain:strict}
+.pilih{display:flex;flex-direction:column;gap:10px;margin:22px auto 14px;width:200px}
+.pilih button{font:600 14px Figtree,sans-serif;padding:12px;border-radius:99px;border:1px solid var(--gold);background:transparent;color:var(--gold);cursor:pointer}
+.pilih button[data-j="iya"],.pilih button[aria-pressed="true"]{background:var(--gold);color:#24100f}
+.pilih button[aria-pressed="false"]{background:transparent;color:var(--gold)}
+.jawab{min-height:46px}
+.in .surat h2{margin-bottom:10px}.in .surat p{font-size:15px;line-height:1.36;margin-bottom:8px}
 </style>
 </head>
 <body>
@@ -158,22 +164,25 @@ body{background:radial-gradient(circle at 50% 38%,#3d302a,var(--bg) 78%)}
 // bisa juga lewat link: ?to=Nama&from=Nama
 const q = new URLSearchParams(location.search);
 const bersih = t => t && t.replace(/[<>&"]/g, "").slice(0, 24);
-const NAMA = bersih(q.get("to")) || "Bf/Gf name";
-const PENGIRIM = bersih(q.get("from")) || "the luckiest person alive";
+const NAMA = bersih(q.get("to")) || "Bie";
+const PENGIRIM = bersih(q.get("from")) || "Kavi";
 // Kalau di-hosting sendiri: isi nama file, mis. ["1.jpg","2.jpg", ...] (7 foto)
 const FOTO = [1,2,3,4,5,6,7].map(n => `photo${n}.jpg`);
 // ==========================
 
 const ph = (i, cls="", st="") => `<div class="ph ${cls}" style="${st}" data-i="${i}">photo ${i+1}</div>`;
 const pages = [
- `<div class="c2"><h1>YOU</h1><div class="c2top"><span>The ${NAMA} issue</span><span>Priceless</span></div>${ph(0,"c2ph")}<div class="c2name">${NAMA}</div><div class="c2sub">my favorite person</div><div class="c2by">Published by @Ganggers</div></div>`,
- `<h2>A note from the editor</h2>${ph(1,"","height:155px;margin-bottom:12px")}<p><i>Dear ${NAMA},</i></p><p class="drop">I tried writing about something else. I really did. But every sentence found its way back to you: your laugh, the way you lose track of time telling a story, how you make an ordinary day worth remembering. So I gave up. Here’s a whole magazine.</p><p style="margin-top:8px"><i>Love, ${PENGIRIM}</i></p>`,
- `${ph(2,"full")}<div class="shade"></div><div class="frame"></div><div class="lines" style="color:#fff;left:34px;bottom:34px;right:60px"><div class="q">Unposed, unbothered, unfairly pretty.</div></div>`,
- `<h2>Things I adore about ${NAMA}</h2><ul><li><b>Your smile</b>One little one and my bad day is over.</li><li><b>Your heart</b>You care, even when no one’s watching.</li><li><b>Your grit</b>You might complain, but you never quit.</li><li><b>Your rambling</b>It’s my favorite part of the day.</li><li><b>Just you</b>You don’t have to do a thing. You’re enough.</li></ul>`,
- `<h2>My favorite shots</h2><div class="pol" style="left:22px;top:90px;transform:rotate(-6deg)">${ph(3)}<span>too cute</span></div><div class="pol" style="right:20px;top:150px;transform:rotate(5deg)">${ph(4)}<span>unfair, honestly</span></div><p style="position:absolute;bottom:26px;left:26px;right:26px">We had a very strict selection process. Every photo of you made it.</p>`,
- `<div style="position:absolute;inset:0;padding:30px" class="red"><h2>The exclusive interview</h2><p><b>When did you fall this hard?</b><br>No idea. One day I looked up and I was already gone.</p><p style="margin-top:12px"><b>Any complaints?</b><br>I don’t get enough time with them.</p><p style="margin-top:12px"><b>Would you do it all again?</b><br>In a heartbeat. I’d just find them sooner.</p>${ph(5,"","height:150px;margin-top:14px")}</div>`,
- `${ph(6,"","height:250px;margin-bottom:16px")}<h2>${NAMA} & me, in the stars</h2><p>All signs: this week, this month and long after, you’ll be ridiculously loved. Lucky number: 2. That’s us.</p>`,
- `<div style="position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:30px" class="red"><div class="q" style="font-size:40px;line-height:1.1;font-style:italic">To be<br>continued.</div><p style="margin-top:16px">Let’s make the next issue together, ${NAMA}.</p><p>Made with love by ${PENGIRIM}</p><p class="by" style="margin-top:28px">Published by @Ganggers</p></div>`
+ `<div class="c2"><h1>BIE</h1><div class="c2top"><span>The ${NAMA} issue</span><span>Confession</span></div>${ph(0,"c2ph")}<div style="height:12px"></div><div class="c2sub">the one I can’t call “just a friend”</div><div class="c2by">Published by Kavi</div></div>`,
+ `<h2>Hi, ${NAMA}.</h2>${ph(1,"","height:155px;margin-bottom:12px")}<p class="drop">I made you a little magazine, and it’s mostly your face and my feelings. A text would’ve been easier, but you deserve a little more than that, so take your time with it.</p>`,
+ `${ph(2,"full")}<div class="shade"></div><div class="frame"></div><div class="lines" style="color:#fff;left:34px;bottom:34px;right:50px"><div class="q">Someone this perfect? I’d be dumb not to get serious about you.</div></div>`,
+ `<h2>So, these past months</h2><p>I honestly don’t know when it started. One day we were just talking, and the next thing I knew, I was checking my phone every five minutes like an idiot.</p><p style="margin-top:10px">You’d tell me about your day, I’d tell you about mine, and suddenly it’s way past midnight and neither of us wants to say bye first.</p><p style="margin-top:10px">People keep asking if we’re a thing. I always go “nah, it’s not like that,” and then spend the whole night wishing it was.</p>`,
+ `<h2>Things I adore about ${NAMA}</h2><ul><li><b>Your smile</b>I see it and forget why I was annoyed.</li><li><b>Your heart</b>You care so much, even when you act like you don’t.</li><li><b>Your grit</b>You whine the whole way, then finish it anyway.</li><li><b>Your yapping</b>Please never stop. I’m seriously listening.</li><li><b>Just you</b>You could do nothing and I’d still like having you around.</li></ul>`,
+ `<h2>My favorite shots</h2><div class="pol" style="left:22px;top:90px;transform:rotate(-6deg)">${ph(3)}<span>too cute</span></div><div class="pol" style="right:20px;top:150px;transform:rotate(5deg)">${ph(4)}<span>unfair, honestly</span></div><p style="position:absolute;bottom:26px;left:26px;right:26px">I tried picking the best ones. Turns out that’s all of them, so good luck to me.</p>`,
+ `<div style="position:absolute;inset:0;padding:30px" class="red"><h2>The honest interview</h2><p><b>When did you know?</b><br>When good news happened and you were the first one I wanted to tell.</p><p style="margin-top:10px"><b>What took you so long?</b><br>I liked what we had and didn’t want to ruin it.</p><p style="margin-top:10px"><b>What do you want now?</b><br>You. Properly this time.</p>${ph(5,"","height:130px;margin-top:14px")}</div>`,
+ `${ph(6,"","height:250px;margin-bottom:16px")}<h2>${NAMA} & me, in the stars</h2><p>Your horoscope says someone’s about to ask you something important. I may have written it myself.</p>`,
+ `<div class="surat"><h2>Here goes</h2><p>Bie, coba deh itung, udah berapa bulan kita begini? Lama juga, ya. Dan selama itu, aku nyaman banget sama kamu.</p><p>Aku nggak tau persisnya kapan mulai beda. Mungkin pas aku sadar kalau aku nungguin chat kamu. Or maybe that night we talked until we both fell asleep.</p><p>Yang aku tau, sekarang aku udah jatuh. Sejatuh-jatuhnya.</p><p>I love the way you tell your stories. I love how you never run out of things to say, how you act too proud sometimes, and how ridiculously cute you get when you’re sulking.</p><p>You don’t even have to do anything. Just having you around makes my day better.</p></div>`,
+ `<div class="surat"><h2>If you’ll have me</h2><p>Dulu aku pikir, yang penting kita masih deket. Ternyata itu nggak cukup, apalagi buat orang kayak kamu.</p><p>You’re not someone to keep guessing. Kamu pantes disayang dengan jelas.</p><p>Kalau aku sampai nggak jadiin kamu pacar aku, fix aku orang paling rugi sedunia.</p><p>Jadi kali ini aku nggak mau cupu lagi. I’m sure about you, and I’m sure about this.</p><p>I want us to be serious. Not just looking for each other, but actually having each other. I want to be there when you’re happy, and still be there when everything gets heavy.</p><p>So, Bie, udahan ya “jalanin aja dulu”-nya. Let’s make it official.</p></div>`,
+ `<div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:30px" class="red"><div class="q" style="font-size:36px;line-height:1.15;font-style:italic">${NAMA}, will you be mine?</div><p style="margin-top:12px">Biar jelas, nggak HTS lagi.</p><div class="pilih"><button data-j="iya">Yes, aku mau</button><button data-j="nanti">Pikir-pikir dulu</button></div><p class="jawab" aria-live="polite"></p><p class="by" style="margin-top:28px">Published by Kavi</p></div>`
 ];
 
 const $ = id => document.getElementById(id);
@@ -181,7 +190,7 @@ const W = Math.floor(Math.min(innerWidth - 28, (innerHeight - 110) * .72, 420));
 const H = Math.floor(W / .72), s = W / 360;
 const root = document.documentElement.style;
 root.setProperty("--w", W+"px"); root.setProperty("--h", H+"px"); root.setProperty("--s", s);
-document.querySelector(".back").innerHTML = `<div class="lipat"><small>A special issue for</small><em>${NAMA}</em><strong>YOU</strong><span>Tap to open</span><small>Published by @Ganggers</small></div>`;
+document.querySelector(".back").innerHTML = `<div class="lipat"><small>A special issue for</small><strong>BIE</strong><span>Tap to open</span><small>Published by Kavi</small></div>`;
 const html = p => `<div class="in">${p}</div>`;
 
 $("topF").innerHTML = $("botF").innerHTML = `<div class="page">${html(pages[0])}</div>`;
@@ -193,7 +202,7 @@ pages.forEach((p,i) => {
 
 function pasang(i, src){
   document.querySelectorAll(`.ph[data-i="${i}"]`).forEach(el => {
-    el.innerHTML = ""; const im = new Image(); im.alt = "Photo of "+NAMA; im.decoding = "async"; im.src = src; el.appendChild(im); im.decode && im.decode().catch(() => {});
+    el.innerHTML = ""; const im = new Image(); im.alt = "Photo of "+NAMA; im.decoding = "async"; im.src = src; el.appendChild(im); im.onerror = () => el.textContent = "photo " + (i+1); im.decode && im.decode().catch(() => {});
   });
 }
 
@@ -209,7 +218,7 @@ flip.loadFromHTML(document.querySelectorAll("#book > .page"));
 pages.forEach((_, i) => flip.getPage(i).setDensity("soft"));
 
 // di layar lebar, cover depan/belakang tetap di tengah
-const tengah = i => { if (wide) $("book").style.transform = `translateX(${i===0 ? -W/2 : i===pages.length-1 ? W/2 : 0}px)`; };
+const tengah = i => { if (wide) $("book").style.transform = `translateX(${i===0 ? -W/2 : i===pages.length-1 && pages.length % 2 === 0 ? W/2 : 0}px)`; };
 tengah(0);
 flip.on("flip", e => tengah(e.data));
 flip.on("changeState", e => { if (e.data === "flipping" && wide) $("book").style.transform = "translateX(0px)"; if (e.data === "read") tengah(flip.getCurrentPageIndex()); });
@@ -245,7 +254,7 @@ $("fold").onclick = () => {
 $("next").onclick = () => flip.flipNext();
 $("prev").onclick = () => flip.flipPrev();
 addEventListener("keydown", e => { if (e.key==="ArrowRight") flip.flipNext(); if (e.key==="ArrowLeft") flip.flipPrev(); });
-flip.on("flip", e => $("no").textContent = e.data === 0 ? "Cover" : e.data === pages.length-1 ? "The end" : "Page " + (e.data+1));
+flip.on("flip", e => $("no").textContent = e.data === 0 ? "Cover" : e.data >= pages.length-(wide ? 2 : 1) ? "The end" : "Page " + (e.data+1));
 // tumpukan lembaran, terlihat saat majalah diputar
 const stack = document.createElement("div");
 stack.id = "stack"; stack.hidden = true;
@@ -267,7 +276,7 @@ $("rot").onclick = () => {
   const c = flip.getCurrentPageIndex(), buka = wide && c > 0 && c < pages.length-1;
   stack.style.left = stack.style.right = buka ? -W/2+"px" : "0px";
   stack.classList.toggle("spread", buka);
-  stack.querySelector(".kiri").textContent = buka ? "" : "YOU • @GANGGERS";
+  stack.querySelector(".kiri").textContent = buka ? "" : "BIE • KAVI";
   $("rot").setAttribute("aria-pressed", mode);
   rx = mode ? 12 : 0; ry = mode ? 38 : 0; putar();
   $("no").textContent = mode ? "Drag to rotate" : flip.getCurrentPageIndex() === 0 ? "Cover" : flip.getCurrentPageIndex() === pages.length-1 ? "The end" : "Page " + (flip.getCurrentPageIndex()+1);
@@ -280,5 +289,23 @@ $("grab").onpointermove = e => {
   last = e; putar();
 };
 $("grab").onpointerup = $("grab").onpointercancel = () => { last = null; $("stage").style.transition = ""; };
+// tombol jawaban: jangan sampai ikut membalik halaman
+["mousedown","touchstart","pointerdown"].forEach(t => $("book").addEventListener(t, e => { if (e.target.closest(".pilih button")) e.stopPropagation(); }, true));
+const rayu = ["Yakin? Coba pikir lagi", "Serius nih, Bie?", "Aku traktir deh", "Masa masih mikir?", "Yaudah, iya aku mau"];
+let ke = 0;
+$("book").addEventListener("click", e => {
+  const b = e.target.closest(".pilih button");
+  if (!b) return;
+  const iya = b.dataset.j === "iya";
+  if (!iya) ke++;
+  document.querySelectorAll(".pilih button").forEach(x => {
+    if (iya) return;
+    if (x.dataset.j === "iya") x.style.transform = `scale(${1 + ke * .06})`;
+    else { x.textContent = rayu[ke-1]; if (ke === rayu.length) x.dataset.j = "iya"; }
+  });
+  document.querySelectorAll(".jawab").forEach(x => x.textContent = iya
+    ? `Finally. Sekarang kita resmi ya, Bie.`
+    : "Hmm, coba pencet yang satunya.");
+});
 </script>
 </html>
